@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KICKS // DISCONNECT LAB 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- Подключаем мощную библиотеку анимаций GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+    <div class="grid-overlay"></div>
+
+    <!-- ТИКЕР / БЕГУЩАЯ СТРОКА -->
+    <div class="ticker-wrap anim-hero">
+        <div class="ticker">
+            <span>🔥 NEW DROP DISCONNECT // 01 OUT NOW</span>
+            <span>⚡ FREE WORLDWIDE SHIPPING OVER $300</span>
+            <span>🌐 CYBERPUNK COLLECTION 2026</span>
+            <span>🔥 NEW DROP DISCONNECT // 01 OUT NOW</span>
+        </div>
+    </div>
+
+    <!-- СТАТИЧНАЯ ШАПКА -->
+    <header class="navbar anim-hero">
+        <div class="nav-left">
+            <div class="logo">KICKS<span>//LAB</span></div>
+            <div class="status-indicator">
+                <span class="dot"></span> LIVE
+            </div>
+        </div>
+
+        <nav class="nav-links">
+            <button class="nav-tab active jelly-btn" data-tab="release">⚡ Главный Релиз</button>
+            <button class="nav-tab jelly-btn" data-tab="collection">👟 Каталог (8)</button>
+            <button class="nav-tab jelly-btn" data-tab="dropzone">🔥 Drop Zone</button>
+            <button class="nav-tab jelly-btn" data-tab="tech">🧬 Технологии</button>
+            <button class="nav-tab jelly-btn" data-tab="faq">❓ FAQ</button>
+        </nav>
+
+        <div class="nav-right">
+            <select id="currency-select" class="currency-picker jelly-btn">
+                <option value="USD">$ USD</option>
+                <option value="EUR">€ EUR</option>
+                <option value="RUB">₽ RUB</option>
+            </select>
+
+            <button class="cart-btn jelly-btn" id="open-cart-btn">
+                <span class="cart-icon">🛒</span>
+                <span class="cart-badge" id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast hidden">
+        <span id="toast-message">Товар добавлен!</span>
+    </div>
+
+    <!-- 1. СЕКЦИЯ: ГЛАВНЫЙ РЕЛИЗ (HERO) -->
+    <section id="tab-release" class="tab-content active" data-bg-color="#ccff00">
+        <div class="hero-wrapper">
+            <div class="product-hero-card">
+                <div class="hero-image-block anim-hero">
+                    <div class="glow-orb"></div>
+                    <div class="disconnect-graphic">
+                        <div class="glitch-icon">❌</div>
+                        <div class="signal-tag">[ SIGNAL LOST // PHOTO UNAVAILABLE ]</div>
+                    </div>
+                    <div class="hero-badges">
+                        <span class="badge badge-accent">LIMITED 50 PCS</span>
+                        <span class="badge badge-dark">GEN-3 SOLE</span>
+                    </div>
+                </div>
+
+                <div class="hero-info-block">
+                    <div class="category-tag anim-hero">EXCLUSIVE DROP // 2026</div>
+                    <h1 class="product-title anim-hero">AIR DISCONNECT // 01</h1>
+                    <p class="product-description anim-hero">
+                        Адаптивная силовая платформа с гидродинамической амортизацией. Полный разрыв со стандартным дизайном обуви.
+                    </p>
+
+                    <div class="price-box anim-hero">
+                        <div class="current-price" id="hero-price" data-base-price="280">$280.00</div>
+                        <div class="stock-badge">🟢 В наличии: <strong>6 шт.</strong></div>
+                    </div>
+
+                    <div class="option-section anim-hero">
+                        <div class="option-header"><span>Выберите размер (EU)</span></div>
+                        <div class="size-grid">
+                            <button class="size-chip jelly-btn">39</button>
+                            <button class="size-chip jelly-btn">40</button>
+                            <button class="size-chip jelly-btn active">41</button>
+                            <button class="size-chip jelly-btn">42</button>
+                            <button class="size-chip jelly-btn">43</button>
+                        </div>
+                    </div>
+
+                    <div class="option-section anim-hero">
+                        <div class="option-header"><span>Расцветка</span></div>
+                        <div class="color-picker">
+                            <button class="color-chip jelly-btn active" data-color="#ccff00" style="background: #ccff00;"></button>
+                            <button class="color-chip jelly-btn" data-color="#00f0ff" style="background: #00f0ff;"></button>
+                            <button class="color-chip jelly-btn" data-color="#ff0055" style="background: #ff0055;"></button>
+                        </div>
+                    </div>
+
+                    <div class="action-row anim-hero">
+                        <button class="btn btn-large jelly-btn" id="buy-hero-btn">ДОБАВИТЬ В КОРЗИНУ →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. СЕКЦИЯ: КАТАЛОГ -->
+    <section id="tab-collection" class="tab-content" data-bg-color="#00f0ff">
+        <div class="catalog-header">
+            <h2>Каталог <span>Кроссовок</span></h2>
+            <p>Фильтруйте и выбирайте модель под свой стиль</p>
+        </div>
+
+        <div class="filter-bar">
+            <div class="search-box">
+                🔍 <input type="text" id="search-input" placeholder="Поиск модели...">
+            </div>
+            <div class="filter-group">
+                <select id="category-filter" class="custom-select jelly-btn">
+                    <option value="all">Все категории</option>
+                    <option value="runner">Runners</option>
+                    <option value="cyber">Cybertech</option>
+                </select>
+                <select id="sort-filter" class="custom-select jelly-btn">
+                    <option value="default">По умолчанию</option>
+                    <option value="low-high">Сначала дешевле</option>
+                    <option value="high-low">Сначала дороже</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="products-grid" id="products-grid"></div>
+    </section>
+
+    <!-- 3. СЕКЦИЯ: DROP ZONE -->
+    <section id="tab-dropzone" class="tab-content" data-bg-color="#ff0055">
+        <div class="dropzone-card">
+            <div class="dropzone-banner">LIMITED ACCESS</div>
+            <h2>СЕКРЕТНЫЙ ДРОП #02</h2>
+            <p class="dropzone-sub">До старта продаж осталось:</p>
+
+            <div class="countdown-timer">
+                <div class="timer-unit"><span id="timer-hours">08</span><p>Часов</p></div> :
+                <div class="timer-unit"><span id="timer-minutes">24</span><p>Минут</p></div> :
+                <div class="timer-unit"><span id="timer-seconds">59</span><p>Секунд</p></div>
+            </div>
+
+            <form id="subscribe-form" class="subscribe-box">
+                <input type="email" placeholder="Email для закрытого доступа..." required>
+                <button type="submit" class="btn jelly-btn">ПОЛУЧИТЬ ИНВАЙТ</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 4. СЕКЦИЯ: ТЕХНОЛОГИИ (NEW PAGE) -->
+    <section id="tab-tech" class="tab-content" data-bg-color="#7000ff">
+        <div class="tech-header">
+            <h2>Инженерия <span>KICKS // LAB</span></h2>
+            <p>Каждая деталь спроектирована для экстремальных нагрузок</p>
+        </div>
+        <div class="tech-grid">
+            <div class="tech-card">
+                <div class="tech-icon">🧪</div>
+                <h3>Матрица SOLE-3</h3>
+                <p>Полимерная подошва, поглощающая 94% ударной нагрузки при беге и прыжках.</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">⚡</div>
+                <h3>Аэро-ткань VTX</h3>
+                <p>Вентилируемый верхний слой с гидрофобным покрытием от грязи и воды.</p>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">🔒</div>
+                <h3>Быстрая шнуровка</h3>
+                <p>Магнитный фиксатор кликается за полсекунды и держит стопу мертвой хваткой.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. СЕКЦИЯ: FAQ (NEW PAGE) -->
+    <section id="tab-faq" class="tab-content" data-bg-color="#00ffaa">
+        <div class="tech-header">
+            <h2>Частые <span>Вопросы</span></h2>
+            <p>Всё о доставке, гарантиях и оригинальности</p>
+        </div>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">Как происходит доставка? <span>+</span></div>
+                <div class="faq-answer">Курьерской службой с примеркой прямо до вашей двери за 2-4 дня.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Обувь 100% оригинальная? <span>+</span></div>
+                <div class="faq-answer">Каждая пара имеет уникальный RFID-чип, проверяемый через наше приложение.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Что если размер не подойдет? <span>+</span></div>
+                <div class="faq-answer">Бесплатный обмен или возврат денежных средств в течение 14 дней.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОРЗИНА МОДАЛКА -->
+    <div id="cart-modal" class="modal-overlay hidden">
+        <div class="modal-window">
+            <div class="modal-header">
+                <h3>Корзина (<span id="modal-cart-count">0</span>)</h3>
+                <button class="close-modal-btn" id="close-cart-btn">✕</button>
+            </div>
+            <div class="modal-body" id="cart-items-list"></div>
+            <div class="modal-footer">
+                <div class="summary-line">
+                    <span>Итого:</span>
+                    <strong id="cart-total-price">$0.00</strong>
+                </div>
+                <button class="btn btn-block jelly-btn" id="checkout-btn">ОФОРМИТЬ ЗАКАЗ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
